@@ -63,10 +63,10 @@ RUN micromamba install -y procs btop mcfly \
     && micromamba clean -y -a -f 
 
 # file/storage tools:
-#   fd-find, broot, yazi, lsd-rust, bat, glow
+#   fd-find, broot, yazi, lsd-rust, eza, bat, glow
 #   duf, dust
 #   rip2
-RUN micromamba install -y fd-find broot yazi lsd-rust \
+RUN micromamba install -y fd-find broot yazi lsd-rust eza \
     bat glow-md duf dust rip2 \
     && micromamba clean -y -a -f 
 
@@ -76,9 +76,9 @@ RUN micromamba install -y gh git-delta git-lfs lazygit \
     && micromamba clean -y -a -f 
 
 # Other tools:
-#  hyperfine, direnv, zellij
+#  hyperfine, direnv, zellij, asciinema
 # Remove the tool "tput" which may conflict with the system ncurses
-RUN micromamba install -y hyperfine direnv zellij \
+RUN micromamba install -y hyperfine direnv zellij asciinema \
     && rm -f $prefix/bin/tput \
     && micromamba clean -y -a -f 
 
@@ -94,21 +94,6 @@ RUN micromamba install -y -c conda-forge gcc \
 # For example: docker build --build-arg CACHE_BUSTER=$(date +%s)
 ARG CACHE_BUSTER=some-random-string
 RUN echo "The following commands will be re-run"
-
-# Build copilot-api with support of the "/responses" API
-RUN micromamba install -y -c conda-forge nodejs \
-    && micromamba clean -y -a -f
-COPY build-copilot_api-responses_api.sh /tmp
-RUN cd /tmp && build_copilot_api="build-copilot_api-responses_api.sh" \
-    && chmod +x ${build_copilot_api} \
-    && . ./${build_copilot_api} \
-    && rm -f ${build_copilot_api}
-
-# Goose
-RUN micromamba install -y libxcb && micromamba clean -y -a -f \
-    && curl -fsSL https://github.com/block/goose/releases/download/stable/download_cli.sh \
-    | GOOSE_BIN_DIR=$prefix/bin CONFIGURE=false bash \
-    && rm -rf /tmp/*
 
 # copy libssl.so.10 to make jupter-labhub from centos7-based host work
 # COPY --from=centos7  /lib64/libfreebl3.so /lib64/libcrypt.so.1 /lib64/libcrypto.so.10 \

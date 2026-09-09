@@ -44,7 +44,7 @@ setup_linuxtools() {
 
 - Run '${red}list_tools${reset}' to view the complete list of new tools.
 - For command usage, run '${red}<command> --help${reset}' (e.g., '${red}rg --help${reset}').
-- For quick examples (except for goose and copilot-api),
+- For quick examples,
       use '${red}tldr <command>${reset}' (e.g., '${red}tldr rg${reset}')."
   command -v git_delta &> /dev/null && echo -e "A wrapper function ${red}git_delta${reset} is defined. Run 'git_delta -h' for help"
   echo -e "Run '${red}remove_linuxtools${reset}' to remove the tools from PATH."

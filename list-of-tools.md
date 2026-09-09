@@ -15,6 +15,7 @@
 - **broot**: Tree-based file manager and fuzzy finder for navigating directories.
 - **yazi**: Blazing fast, vim-style, Rust-based terminal file manager for Linux.
 - **lsd**: Modern, colorful, and user-friendly replacement for the ls command.
+- **eza**: Modern, maintained ls replacement with colors, icons, Git integration and tree view.
 - **bat**: Cat clone with syntax highlighting and Git integration for viewing files.
 - **glow**: Stylish markdown reader for the terminal with GitHub integration.
 - **treemd**: Markdown navigator with tree-based structural navigation and TUI/CLI modes.
@@ -23,8 +24,7 @@
 - **delta**: Syntax-highlighting pager for git, diff, and code review output.
 - **git-lfs**: Git extension for versioning large files efficiently.
 - **lazygit**: Simple, fast, terminal UI for Git commands and workflows.
-- **copilot-api**: Enables Copilot models in Claude Code & Copilot Sonnet models in Aider.
-- **goose**: a local, extensible, open source AI agent that automates engineering tasks.
+- **asciinema**: Terminal session recorder and player for recording and sharing terminal sessions.
 - **hyperfine**: Command-line benchmarking tool for measuring execution time.
 - **direnv**: Environment variable manager for shell directory-based workflows.
 - **zellij**: Terminal workspace and multiplexer with a live keybinding guide interface.

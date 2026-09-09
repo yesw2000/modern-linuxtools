@@ -32,13 +32,12 @@ The project uses **micromamba** as the primary package manager instead of tradit
 
 Tools are organized into functional categories:
 - **🔍 Search/Explorer**: ripgrep (rg), ugrep, fzf, skim, fd-find, broot
-- **📁 File Management**: yazi, lsd-rust, bat, glow-md, duf, dust, rip2, mcat, treemd
+- **📁 File Management**: yazi, lsd-rust, eza, bat, glow-md, duf, dust, rip2, mcat, treemd
 - **💻 Process/System**: procs, btop, mcfly
 - **🐙 Git Tools**: gh, git-delta, git-lfs, lazygit
 - **🧑‍💻 Development**: rust, cargo, uv (Python), tealdeer (tldr)
-- **🤖 AI Tools**: copilot-api (now supports /responses API), goose
 - **🐳 Container Tools**: crane, dive
-- **🔧 Utilities**: hyperfine, direnv, zellij
+- **🔧 Utilities**: hyperfine, direnv, zellij, asciinema
 
 For a detailed explanation of each tool, please refer to the [Doc-of-tools.md](Doc-of-tools.md).
 
@@ -88,8 +87,9 @@ rg "pattern" --type py
 # Interactive file finder
 fzf
 
-# Modern ls replacement
+# Modern ls replacements
 lsd -la
+eza -la --icons --git
 
 # View files with syntax highlighting  
 bat filename.py
@@ -113,7 +113,7 @@ When using the on-host tool environment by sourcing `setupMe.sh`, you will see t
 
 - Run `list_tools` to view the complete list of new tools.
 - For command usage, run `<command> --help` (e.g., `rg --help`).
-- For quick examples (except for copilot-api and goose),
+- For quick examples,
   use `tldr <command>` (e.g., `tldr rg`).
 A wrapper function `git_delta` is defined. Run `git_delta -h` for help
 Run `remove_linuxtools` to remove the tools from PATH.

@@ -30,6 +30,8 @@ Here is a detailed explanation of the tools included in the container, along wit
     *   **URL**: [https://github.com/sxyazi/yazi](https://github.com/sxyazi/yazi)
 *   **lsd**: A modern replacement for the `ls` command with more colors, icons, and a tree view.
     *   **URL**: [https://github.com/lsd-rs/lsd](https://github.com/lsd-rs/lsd)
+*   **eza**: A modern, maintained replacement for `ls` (fork of `exa`) with colors, icons, Git integration, tree view, and filters such as `--only-dirs`/`--only-files`.
+    *   **URL**: [https://github.com/eza-community/eza](https://github.com/eza-community/eza)
 *   **bat**: A `cat` clone with syntax highlighting and Git integration. It's great for viewing files directly in the terminal.
     *   **URL**: [https://github.com/sharkdp/bat](https://github.com/sharkdp/bat)
 *   **glow**: A terminal-based Markdown reader that makes reading documentation and other Markdown files a pleasant experience.
@@ -72,13 +74,6 @@ Here is a detailed explanation of the tools included in the container, along wit
 *   **tealdeer (tldr)**: A very fast implementation of `tldr`, which provides simplified and community-driven man pages with practical examples.
     *   **URL**: [https://github.com/dbrgn/tealdeer](https://github.com/dbrgn/tealdeer)
 
-### 🤖 AI Tools
-
-*   **copilot-api**: A tool that exposes GitHub Copilot as an API, allowing it to be used with a wider range of applications.
-    *   **URL**: [https://github.com/caozhiyuan/copilot-api](https://github.com/caozhiyuan/copilot-api)
-*   **goose**: A local, extensible, open-source AI agent that can automate engineering tasks.
-    *   **URL**: [https://github.com/block/goose](https://github.com/block/goose)
-
 ### 🐳 Container Tools
 
 *   **crane**: A tool for interacting with remote container images and registries without needing a local Docker daemon.
@@ -94,3 +89,5 @@ Here is a detailed explanation of the tools included in the container, along wit
     *   **URL**: [https://direnv.net/](https://direnv.net/)
 *   **zellij**: A terminal workspace and multiplexer that allows you to run multiple terminal applications in a single window, with a user-friendly interface.
     *   **URL**: [https://zellij.dev/](https://zellij.dev/)
+*   **asciinema**: A terminal session recorder and player that lets you record, replay, and share terminal sessions.
+    *   **URL**: [https://github.com/asciinema/asciinema](https://github.com/asciinema/asciinema)
