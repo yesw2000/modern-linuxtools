@@ -82,7 +82,7 @@ RUN micromamba install -y hyperfine direnv zellij asciinema \
     && rm -f $prefix/bin/tput \
     && micromamba clean -y -a -f 
 
-# tools through cargp: mcat treemd
+# tools through cargo: mcat treemd
 # the compiler gcc is required to install cargo packages
 RUN micromamba install -y -c conda-forge gcc \
     && cargo install mcat treemd --root $prefix \
