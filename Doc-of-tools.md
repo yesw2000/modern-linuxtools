@@ -73,6 +73,8 @@ Here is a detailed explanation of the tools included in the container, along wit
     *   **URL**: [https://www.rust-lang.org/](https://www.rust-lang.org/)
 *   **tealdeer (tldr)**: A very fast implementation of `tldr`, which provides simplified and community-driven man pages with practical examples.
     *   **URL**: [https://github.com/dbrgn/tealdeer](https://github.com/dbrgn/tealdeer)
+*   **shflow**: A keyboard-driven Textual TUI for tracing how Bash, Zsh, and Python commands run: which functions, scripts, aliases, builtins and external programs they call, in what order, with per-step timing, a hotspots list and the command output. `--trace` follows only the path that actually ran; `--tui` opens the interactive 5-tab UI. It must run as a shell function (a child process cannot see your functions and aliases), so `setupMe.sh` sources `shflow.sh` to define it.
+    *   **URL**: [https://github.com/BNLNPPS/shflow-tui](https://github.com/BNLNPPS/shflow-tui)
 
 ### 🐳 Container Tools
 

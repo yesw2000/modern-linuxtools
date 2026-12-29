@@ -31,3 +31,4 @@
 - **duf**: Disk usage/free space analyzer with a user-friendly terminal UI.
 - **dust**: Intuitive, colorful disk usage analyzer for the command line.
 - **rip**: Safe and fast alternative to rm for removing files and directories.
+- **shflow**: Keyboard-driven TUI for tracing Bash, Zsh, and Python command workflows, with timing hotspots and live output.

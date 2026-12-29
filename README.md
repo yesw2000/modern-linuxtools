@@ -35,7 +35,7 @@ Tools are organized into functional categories:
 - **📁 File Management**: yazi, lsd-rust, eza, bat, glow-md, duf, dust, rip2, mcat, treemd
 - **💻 Process/System**: procs, btop, mcfly
 - **🐙 Git Tools**: gh, git-delta, git-lfs, lazygit
-- **🧑‍💻 Development**: rust, cargo, uv (Python), tealdeer (tldr)
+- **🧑‍💻 Development**: rust, cargo, uv (Python), tealdeer (tldr), shflow
 - **🐳 Container Tools**: crane, dive
 - **🔧 Utilities**: hyperfine, direnv, zellij, asciinema
 
@@ -102,6 +102,9 @@ btop
 
 # Get quick help for any tool
 tldr <command>
+
+# Trace how a command runs, in an interactive TUI
+shflow --tui <command>
 ```
 
 ### 🖥️  On-host Tool Environment
@@ -109,13 +112,12 @@ tldr <command>
 When using the on-host tool environment by sourcing `setupMe.sh`, you will see the following message:
 
 ```bash
-🚀 Modern Linux tools (micromamba, tldr, rg, and more) are now available!
+🚀 Modern Linux tools are now available!
 
 - Run `list_tools` to view the complete list of new tools.
 - For command usage, run `<command> --help` (e.g., `rg --help`).
-- For quick examples,
+- For quick examples, (except for shflow)
   use `tldr <command>` (e.g., `tldr rg`).
-A wrapper function `git_delta` is defined. Run `git_delta -h` for help
 Run `remove_linuxtools` to remove the tools from PATH.
 ```
 
@@ -125,6 +127,7 @@ Run `remove_linuxtools` to remove the tools from PATH.
 - The script can be used both in Docker containers and as an environment activator for Singularity/CVMFS deployments on host systems
 - Tools are installed via micromamba to ensure consistent versions across environments
 - The `git_delta` function wraps `git diff` with delta for enhanced output
+- `shflow` is installed under `/opt/shflow` (built with `Build-env.sh --slim` from the [shflow-tui](https://github.com/BNLNPPS/shflow-tui) repository); `setupMe.sh` sources `shflow.sh` because `shflow` must run as a shell function to see the live shell functions, aliases, and variables
 - Cache directories are configured for optimal performance (tealdeer cache in CONDA_PREFIX)
 - The entrypoint script enables bash with the setup script as rcfile for immediate tool availability
 

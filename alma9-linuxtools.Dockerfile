@@ -5,7 +5,7 @@ FROM docker.io/cern/alma9-base AS cern_alma9
 
 FROM almalinux:9
 
-# bzip2 is needed in micromamba installation
+# bzip2, tar, etc. are general utilities needed at build/runtime
 #
 RUN yum -y install which file git bzip2 wget \
     && dnf -y update \
@@ -30,12 +30,16 @@ ENV PATH=${prefix}/bin:${PATH}
 
 # Install micromamba
 #
+# Downloaded from the official GitHub releases (raw binary) because
+# micromamba.snakepit.net serves an expired TLS certificate.
+# Release tags use a build suffix, e.g. 2.4.0 -> tag "2.4.0-0".
 COPY _activate_current_env.sh /usr/local/bin/
 RUN mamba_arch="linux-64" && if [ "$TARGETARCH" = "arm64" ]; then \
        mamba_arch="linux-aarch64"; \
     fi \
-    && curl -L https://micromamba.snakepit.net/api/micromamba/$mamba_arch/$Micromamba_ver | \
-    tar -xj -C / $Mamba_exefile \
+    && curl -Lf --retry 3 -o /$Mamba_exefile \
+       https://github.com/mamba-org/micromamba-releases/releases/download/${Micromamba_ver}-0/micromamba-$mamba_arch \
+    && chmod a+rx /$Mamba_exefile \
     && mkdir -p $prefix/bin && chmod a+rx $prefix \
     && ln $MAMBA_EXE $prefix/bin/ \
     && micromamba config append --system channels conda-forge \
@@ -89,6 +93,20 @@ RUN micromamba install -y -c conda-forge gcc \
     && micromamba uninstall -y gcc \
     && rm -rf $HOME/.cargo \
     && micromamba clean -y -a -f
+
+# install shflow-tui: TUI to trace how Bash, Zsh, and Python commands run
+#   https://github.com/BNLNPPS/shflow-tui
+# Build-env.sh --slim creates .venv (no pip; packages installed with uv) and
+# .lsp (bash-language-server); it installs Python 3.11 with dnf and Node.js
+# under .node/ if they are missing. setupMe.sh sources /opt/shflow/shflow.sh.
+# Remove the files not needed at runtime (.git, tests, build scripts, caches).
+RUN git clone https://github.com/BNLNPPS/shflow-tui.git /opt/shflow \
+    && cd /opt/shflow \
+    && ./Build-env.sh --slim -P -V 3.11 \
+    && rm -rf .git verification Screenshot-shflow_tui.png \
+              test_tui.py verify.sh requirements.txt Build-env.sh .uv \
+    && rm -rf $HOME/.npm $HOME/.cache \
+    && dnf -y clean all
 
 # Add this line to invalidate the cache from this point
 # For example: docker build --build-arg CACHE_BUSTER=$(date +%s)

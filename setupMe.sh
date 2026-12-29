@@ -35,6 +35,12 @@ setup_linuxtools() {
   [[ ":${PATH}:" != *":$myDir/opt/conda/bin:"* ]] && export PATH="$myDir/opt/conda/bin:${PATH}"
   export TEALDEER_CACHE_DIR="$myDir/opt/conda/.cache/tealdeer"
 
+  # Set up shflow (TUI workflow tracer for shell/Python commands):
+  # sourcing shflow.sh defines the shflow function in the current shell
+  if [[ -f "$myDir/opt/shflow/shflow.sh" ]]; then
+    source "$myDir/opt/shflow/shflow.sh"
+  fi
+
   local red
   red=$(tput setaf 1 2>/dev/null || echo '')
   local reset
@@ -44,7 +50,7 @@ setup_linuxtools() {
 
 - Run '${red}list_tools${reset}' to view the complete list of new tools.
 - For command usage, run '${red}<command> --help${reset}' (e.g., '${red}rg --help${reset}').
-- For quick examples,
+- For quick examples, (except for shflow)
       use '${red}tldr <command>${reset}' (e.g., '${red}tldr rg${reset}')."
   command -v git_delta &> /dev/null && echo -e "A wrapper function ${red}git_delta${reset} is defined. Run 'git_delta -h' for help"
   echo -e "Run '${red}remove_linuxtools${reset}' to remove the tools from PATH."

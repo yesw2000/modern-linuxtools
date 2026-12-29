@@ -1,6 +1,7 @@
 FROM centos:centos7
 
 # bzip2 is needed in micromamba installation
+# (micromamba binary is now downloaded directly from GitHub releases)
 #
 # Replace mirror.centos.org due to EOL of centos
 #
@@ -23,12 +24,16 @@ ENV MAMBA_EXE=/$Mamba_exefile MAMBA_ROOT_PREFIX=$prefix CONDA_PREFIX=$prefix
 
 # Install micromamba
 #
+# Downloaded from the official GitHub releases (raw binary) because
+# micromamba.snakepit.net serves an expired TLS certificate.
+# Release tags use a build suffix, e.g. 2.1.0 -> tag "2.1.0-0".
 COPY _activate_current_env.sh /usr/local/bin/
 RUN mamba_arch="linux-64" && if [ "$TARGETARCH" = "arm64" ]; then \
        mamba_arch="linux-aarch64"; \
     fi \
-    && curl -L https://micromamba.snakepit.net/api/micromamba/$mamba_arch/$Micromamba_ver | \
-    tar -xj -C / $Mamba_exefile \
+    && curl -Lf --retry 3 -o /$Mamba_exefile \
+       https://github.com/mamba-org/micromamba-releases/releases/download/${Micromamba_ver}-0/micromamba-$mamba_arch \
+    && chmod a+rx /$Mamba_exefile \
     && mkdir -p $prefix/bin && chmod a+rx $prefix \
     && ln $MAMBA_EXE $prefix/bin/ \
     && micromamba config append --system channels conda-forge \
